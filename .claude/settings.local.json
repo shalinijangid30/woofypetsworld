@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npm install *)",
+      "Bash(curl -sL \"https://polo-pecan-73837341.figma.site/_assets/v11/96745c4e72ad5c5208e53a885df797fd82cd854a.png?h=1024\" -o /private/tmp/claude-501/-Users-shalinijangid-Web-projects-woofy-pets-world/a3afc7fa-bca3-4b09-9ece-17e532da3276/scratchpad/bottomCenter.png)",
+      "WebFetch(domain:snoonu.com)",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__javascript_tool",
+      "mcp__claude-in-chrome__browser_batch",
+      "Bash(python3 -c \"import json; d=json.load\\(open\\('products.json'\\)\\); print\\(list\\(d.keys\\(\\)\\)\\)\")",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"console.log\\(Object.keys\\(require\\('lucide-react'\\)\\).filter\\(k=>/paw/i.test\\(k\\)\\)\\)\")"
+    ]
+  }
+}
