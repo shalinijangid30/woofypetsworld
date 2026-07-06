@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Play, Plus, Star } from 'lucide-react';
 import { ASSETS } from '../constants';
+import { scrollToShop } from '../utils/scroll';
 
 const HEADING_LINES = [
   ['Everything'],
@@ -40,6 +41,7 @@ export default function TabletHero() {
           <img src={ASSETS.productCard} alt="Cozy Cat House" className="w-full h-full object-cover" />
           <button
             aria-label="View product"
+            onClick={scrollToShop}
             className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-brand-green hover:bg-brand-green-hover transition-colors flex items-center justify-center"
           >
             <ArrowUpRight size={16} className="text-white" />
@@ -47,7 +49,7 @@ export default function TabletHero() {
         </div>
         <div className="mt-3">
           <p className="text-gray-700 text-sm">Cozy Cat House</p>
-          <p className="text-[#1a3d1a] font-bold text-base">$49.99</p>
+          <p className="text-[#1a3d1a] font-bold text-base">182 QR</p>
         </div>
       </div>
 
@@ -104,7 +106,10 @@ export default function TabletHero() {
             <h2 className="text-white font-serif-display text-center text-xl drop-shadow">
               Best Products for Your Pet
             </h2>
-            <button className="flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover transition-colors text-white font-medium rounded-full px-5 py-2.5 text-sm">
+            <button
+              onClick={scrollToShop}
+              className="flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover transition-colors text-white font-medium rounded-full px-5 py-2.5 text-sm"
+            >
               Explore Products
               <ArrowRight size={16} />
             </button>

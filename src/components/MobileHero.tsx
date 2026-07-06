@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight, Play, Plus, Star } from 'lucide-react';
 import { ASSETS } from '../constants';
+import { scrollToShop } from '../utils/scroll';
 
 export default function MobileHero() {
   return (
@@ -15,7 +16,10 @@ export default function MobileHero() {
         <p className="text-gray-600 text-sm mt-2">
           Premium food, toys and essentials picked with love.
         </p>
-        <button className="mt-4 inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover transition-colors text-white font-medium rounded-full px-5 py-2.5 text-sm">
+        <button
+          onClick={scrollToShop}
+          className="mt-4 inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-orange-hover transition-colors text-white font-medium rounded-full px-5 py-2.5 text-sm"
+        >
           Explore Products
           <ArrowRight size={16} />
         </button>
@@ -28,6 +32,7 @@ export default function MobileHero() {
             <img src={ASSETS.productCard} alt="Cozy Cat House" className="w-full h-full object-cover" />
             <button
               aria-label="View product"
+              onClick={scrollToShop}
               className="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-brand-green flex items-center justify-center"
             >
               <ArrowUpRight size={14} className="text-white" />
@@ -35,7 +40,7 @@ export default function MobileHero() {
           </div>
           <div className="mt-2">
             <p className="text-gray-700 text-xs">Cozy Cat House</p>
-            <p className="text-[#1a3d1a] font-bold text-sm">$49.99</p>
+            <p className="text-[#1a3d1a] font-bold text-sm">182 QR</p>
           </div>
         </div>
 
