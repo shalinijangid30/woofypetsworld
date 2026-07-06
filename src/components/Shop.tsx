@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Check, Heart, Plus, Search } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data/products';
+import { useStore } from '../context/StoreContext';
 
 const PAGE_SIZE = 24;
 
@@ -9,9 +10,17 @@ function formatPrice(value: number) {
 }
 
 export default function Shop() {
+  const { addToCart, toggleFavorite, isFavorite } = useStore();
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [justAdded, setJustAdded] = useState<string | null>(null);
+
+  function handleAdd(product: (typeof PRODUCTS)[number]) {
+    addToCart(product);
+    setJustAdded(product.name);
+    window.setTimeout(() => setJustAdded((current) => (current === product.name ? null : current)), 1200);
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -48,6 +57,7 @@ export default function Shop() {
         <div className="relative max-w-md mx-auto mb-8">
           <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
+            id="shop-search"
             type="text"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
@@ -77,33 +87,51 @@ export default function Shop() {
         ) : (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {visible.map((product, idx) => (
-                <div
-                  key={`${product.name}-${idx}`}
-                  className="border border-gray-100 rounded-2xl p-4 flex flex-col justify-between hover:shadow-md transition-shadow"
-                >
-                  <div>
-                    <span className="inline-block text-[11px] font-medium text-brand-green bg-green-50 rounded-full px-2 py-0.5 mb-2">
-                      {product.category}
-                    </span>
-                    <p className="text-sm text-gray-800 leading-snug line-clamp-3">{product.name}</p>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <div>
-                      <p className="text-[#1a3d1a] font-bold text-sm">{formatPrice(product.price)}</p>
-                      {product.oldPrice && (
-                        <p className="text-gray-400 text-xs line-through">{formatPrice(product.oldPrice)}</p>
-                      )}
-                    </div>
+              {visible.map((product, idx) => {
+                const favorited = isFavorite(product.name);
+                const added = justAdded === product.name;
+                return (
+                  <div
+                    key={`${product.name}-${idx}`}
+                    className="relative border border-gray-100 rounded-2xl p-4 flex flex-col justify-between hover:shadow-md transition-shadow"
+                  >
                     <button
-                      aria-label={`Add ${product.name}`}
-                      className="w-8 h-8 rounded-full bg-brand-orange hover:bg-brand-orange-hover transition-colors flex items-center justify-center shrink-0"
+                      aria-label={favorited ? `Remove ${product.name} from favorites` : `Favorite ${product.name}`}
+                      onClick={() => toggleFavorite(product)}
+                      className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/90 border border-gray-100 flex items-center justify-center hover:scale-110 transition-transform"
                     >
-                      <Plus size={16} className="text-white" />
+                      <Heart
+                        size={14}
+                        className={favorited ? 'text-brand-orange' : 'text-gray-400'}
+                        fill={favorited ? 'currentColor' : 'none'}
+                      />
                     </button>
+                    <div>
+                      <span className="inline-block text-[11px] font-medium text-brand-green bg-green-50 rounded-full px-2 py-0.5 mb-2">
+                        {product.category}
+                      </span>
+                      <p className="text-sm text-gray-800 leading-snug line-clamp-3 pr-6">{product.name}</p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between">
+                      <div>
+                        <p className="text-[#1a3d1a] font-bold text-sm">{formatPrice(product.price)}</p>
+                        {product.oldPrice && (
+                          <p className="text-gray-400 text-xs line-through">{formatPrice(product.oldPrice)}</p>
+                        )}
+                      </div>
+                      <button
+                        aria-label={`Add ${product.name}`}
+                        onClick={() => handleAdd(product)}
+                        className={`w-8 h-8 rounded-full transition-colors flex items-center justify-center shrink-0 ${
+                          added ? 'bg-brand-green' : 'bg-brand-orange hover:bg-brand-orange-hover'
+                        }`}
+                      >
+                        {added ? <Check size={16} className="text-white" /> : <Plus size={16} className="text-white" />}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {visibleCount < filtered.length && (
